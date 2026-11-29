@@ -149,77 +149,6 @@
       pointer-events: none;
     }
 
-    /* === NOTICE BANNER === */
-    .notice-banner {
-      background: linear-gradient(135deg, rgba(211, 47, 47, 0.15), rgba(245, 197, 24, 0.05));
-      border: 1px solid rgba(211, 47, 47, 0.3);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .notice-icon svg {
-      width: 20px;
-      height: 20px;
-      fill: #ff8a80;
-      animation: pulseIcon 2s infinite ease-in-out;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulseIcon {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-
-    .notice-text {
-      font-size: 11px;
-      line-height: 1.5;
-      color: #ff8a80;
-      font-weight: 500;
-      flex: 1;
-    }
-
-    .notice-text strong {
-      color: var(--gold-bright);
-    }
-
-    .copy-btn {
-      background: linear-gradient(135deg, var(--primary-red), #9a0007);
-      border: none;
-      border-radius: 8px;
-      color: #fff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 6px 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.25s ease;
-      box-shadow: 0 2px 10px rgba(211, 47, 47, 0.3);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .copy-btn svg {
-      width: 12px;
-      height: 12px;
-      fill: currentColor;
-    }
-
-    .copy-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 16px rgba(211, 47, 47, 0.5);
-    }
-
     /* === PROFILE HEADER === */
     .profile-header {
       display: flex;
@@ -453,38 +382,12 @@
     }
     .footer-text { font-size: 9px; color: rgba(255, 255, 255, 0.3); }
 
-    /* === TOAST === */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: linear-gradient(135deg, var(--tox-green), #2acc00);
-      color: #000;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 12px 24px;
-      border-radius: 12px;
-      z-index: 9999;
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .toast svg { width: 16px; height: 16px; fill: currentColor; }
-
     @media (max-width: 380px) {
       .card { padding: 16px 14px 18px; }
       .btn { padding: 14px 14px; gap: 10px; }
       .btn .btn-icon { width: 36px; height: 36px; }
       .btn .btn-title { font-size: 11px; }
       .btn .btn-sub { font-size: 9px; }
-      .notice-text { font-size: 10px; }
-      .copy-btn { padding: 5px 8px; font-size: 9px; }
     }
   </style>
 </head>
@@ -501,20 +404,6 @@
       <!-- Banner Image -->
       <div class="image-banner">
         <img src="https://raw.githubusercontent.com/asdewqzxc103-web/pbg-perhodnik/main/IMG_20261129_223002_959.jpg" alt="BENG METRO SHOP Banner" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop'">
-      </div>
-
-      <!-- Notice Banner -->
-      <div class="notice-banner">
-        <div class="notice-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-        </div>
-        <div class="notice-text">
-          <strong>Якщо посилання не відкривається</strong> — натисни <strong>3 крапки</strong> зверху та обери <strong>"Відкрити в браузері"</strong>
-        </div>
-        <button class="copy-btn" id="copyBtn" type="button">
-          <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-          Копіювати
-        </button>
       </div>
 
       <!-- Profile Header -->
@@ -542,7 +431,7 @@
         </div>
         <div class="stat-card">
           <svg class="stat-icon" viewBox="0 0 24 24" fill="#ff6a00"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
-          <div class="stat-value">150+</div>
+          <div class="stat-value">1000+</div>
           <div class="stat-label">Угод</div>
         </div>
       </div>
@@ -609,12 +498,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast" id="toast">
-    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-    Скопійовано!
-  </div>
-
   <script>
     (function() {
       'use strict';
@@ -658,7 +541,7 @@
             vx: (Math.random() - 0.5) * 0.8,
             vy: (Math.random() - 0.5) * 0.8,
             size: Math.random() * 2 + 1,
-            color: Math.random() > 0.5 ? 'rgba(211, 47, 47, 0.4)' : 'rgba(245, 197, 24, 0.3)' // Червоні та золоті частинки
+            color: Math.random() > 0.5 ? 'rgba(211, 47, 47, 0.4)' : 'rgba(245, 197, 24, 0.3)'
           });
         }
       }
@@ -714,13 +597,12 @@
           }
         }
 
-        // Draw Zone boundary (Зсув від гіроскопу)
         const offsetZoneX = zoneX + gyroX * 0.5;
         const offsetZoneY = zoneY + gyroY * 0.5;
 
         ctx.beginPath();
         ctx.arc(offsetZoneX, offsetZoneY, zoneRadius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(211, 47, 47, 0.15)'; // Червона зона
+        ctx.strokeStyle = 'rgba(211, 47, 47, 0.15)';
         ctx.lineWidth = 2;
         ctx.setLineDash([20, 10]);
         ctx.stroke();
@@ -743,7 +625,6 @@
             continue;
           }
           
-          // Зсув трасерів від гіроскопу
           const tx1 = t.x1 + gyroX * 2;
           const ty1 = t.y1 + gyroY * 2;
           const tx2 = t.x2 + gyroX * 2;
@@ -752,7 +633,7 @@
           ctx.beginPath();
           ctx.moveTo(tx1, ty1);
           ctx.lineTo(tx2, ty2);
-          ctx.strokeStyle = 'rgba(245, 197, 24, ' + t.life + ')'; // Золоті трасери
+          ctx.strokeStyle = 'rgba(245, 197, 24, ' + t.life + ')';
           ctx.lineWidth = 1.5;
           ctx.stroke();
           
@@ -794,9 +675,9 @@
           ctx.save();
           ctx.translate(ax, ay);
           ctx.rotate(Math.sin(a.rot) * 0.1);
-          ctx.fillStyle = 'rgba(211, 47, 47, 0.2)'; // Червоний ящик
+          ctx.fillStyle = 'rgba(211, 47, 47, 0.2)';
           ctx.fillRect(-8, -8, 16, 16);
-          ctx.strokeStyle = 'rgba(245, 197, 24, 0.4)'; // Золота рамка
+          ctx.strokeStyle = 'rgba(245, 197, 24, 0.4)';
           ctx.strokeRect(-8, -8, 16, 16);
           
           ctx.beginPath();
@@ -817,7 +698,6 @@
           if (p.y < 0) p.y = H;
           if (p.y > H) p.y = 0;
 
-          // Зсув частинок від гіроскопу
           const px = p.x + gyroX * 3;
           const py = p.y + gyroY * 3;
 
@@ -846,19 +726,13 @@
         window.addEventListener('deviceorientation', function(e) {
           if (e.gamma === null || e.beta === null) return;
           
-          // gamma: нахил вліво/вправо (-90 to 90)
-          // beta: нахил вперед/назад (-180 to 180)
-          
-          // Обмежуємо значення для плавності
           const maxTilt = 30;
           const clampedGamma = Math.max(-maxTilt, Math.min(maxTilt, e.gamma));
-          const clampedBeta = Math.max(-maxTilt, Math.min(maxTilt, e.beta - 45)); // 45 - комфортний кут тримання
+          const clampedBeta = Math.max(-maxTilt, Math.min(maxTilt, e.beta - 45));
           
-          // Множимо на коефіцієнт, щоб ефект був ледь помітним, але відчутним
           targetGyroX = clampedGamma * 1.5;
           targetGyroY = clampedBeta * 1.5;
           
-          // Нахил самої картки (3D)
           const card = document.getElementById('tiltCard');
           if (card) {
             const rotY = (clampedGamma / maxTilt) * 5;
@@ -889,7 +763,6 @@
           
           card.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
           
-          // Синхронізуємо фон з мишкою
           targetGyroX = (e.clientX - centerX) / 20;
           targetGyroY = (e.clientY - centerY) / 20;
         });
@@ -939,43 +812,6 @@
           vibrate();
         });
       });
-
-      // ==========================================
-      // 5. COPY BUTTON + TOAST
-      // ==========================================
-      const copyBtn = document.getElementById('copyBtn');
-      const toast = document.getElementById('toast');
-      let toastTimer = null;
-
-      function showToast() {
-        toast.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-      }
-
-      copyBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        playClickSound();
-        vibrate();
-        
-        const textToCopy = 'https://t.me/STRAX_VIP';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textToCopy).then(showToast).catch(fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-      });
-
-      function fallbackCopy() {
-        const ta = document.createElement('textarea');
-        ta.value = 'https://t.me/STRAX_VIP';
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast(); } catch(e) {}
-        document.body.removeChild(ta);
-      }
 
     })();
   </script>
