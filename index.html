@@ -14,6 +14,7 @@
     }
 
     :root {
+      /* Палітра під фото: Червоний (мавпа), Золото (ланцюг/лого), Темний (фон) */
       --primary-red: #d32f2f;
       --primary-red-bright: #ff5252;
       --primary-red-glow: rgba(211, 47, 47, 0.4);
@@ -21,6 +22,7 @@
       --gold-bright: #ffd700;
       --gold-glow: rgba(245, 197, 24, 0.4);
       --tox-green: #39ff14;
+      --tox-green-dim: rgba(57, 255, 20, 0.25);
       --bg-black: #050505;
       --bg-card: rgba(15, 15, 15, 0.85);
       --text-main: #e8e8e8;
@@ -51,7 +53,7 @@
                         radial-gradient(ellipse at 20% 90%, rgba(57, 255, 20, 0.03) 0%, transparent 50%);
     }
 
-    /* === CANVAS BACKGROUND === */
+    /* === CANVAS BACKGROUND (PUBG ANIMATION) === */
     #bg-canvas {
       position: fixed;
       top: 0;
@@ -62,6 +64,7 @@
       pointer-events: none;
     }
 
+    /* === GRID OVERLAY === */
     .grid-overlay {
       position: fixed;
       top: 0;
@@ -97,6 +100,7 @@
       transition: transform 0.1s ease-out;
       transform-style: preserve-3d;
       will-change: transform;
+      /* Пом'якшені контури */
       box-shadow:
         0 0 30px rgba(211, 47, 47, 0.1),
         0 0 60px rgba(245, 197, 24, 0.05),
@@ -126,7 +130,6 @@
       position: relative;
       transform: translateZ(20px);
       background: #000;
-      cursor: pointer;
     }
 
     .image-banner img {
@@ -395,176 +398,6 @@
     }
     .footer-text { font-size: 9px; color: rgba(255, 255, 255, 0.3); }
 
-    /* ========================================== */
-    /* === MINI GAME MODAL === */
-    /* ========================================== */
-    .game-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .game-modal.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .game-container {
-      background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      padding: 20px;
-      width: 90%;
-      max-width: 400px;
-      box-shadow: 0 0 40px rgba(245, 197, 24, 0.15), inset 0 0 20px rgba(0,0,0,0.8);
-      position: relative;
-      text-align: center;
-    }
-
-    .game-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .game-title {
-      font-family: 'Russo One', sans-serif;
-      font-size: 18px;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      text-shadow: 0 0 10px var(--gold-glow);
-    }
-
-    .game-close {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: background 0.3s;
-    }
-
-    .game-close:hover {
-      background: var(--primary-red);
-      transform: rotate(90deg);
-    }
-
-    .game-canvas-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4/3;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 15px;
-      cursor: none;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
-    }
-
-    #gameCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .game-overlay {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 10, 10, 0.85);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      opacity: 1;
-      transition: opacity 0.3s;
-      backdrop-filter: blur(4px);
-    }
-
-    .game-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .game-overlay h2 {
-      color: var(--gold);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
-      margin-bottom: 10px;
-      text-shadow: 0 0 15px var(--gold-glow);
-    }
-
-    .game-overlay p {
-      color: #ccc;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .game-btn {
-      background: linear-gradient(135deg, var(--primary-red), #9a0007);
-      color: #fff;
-      border: none;
-      padding: 12px 30px;
-      border-radius: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 0 15px var(--primary-red-glow);
-    }
-
-    .game-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 25px var(--primary-red-glow);
-    }
-
-    .game-score-board {
-      display: flex;
-      justify-content: space-between;
-      padding: 0 10px;
-      font-family: 'Orbitron', sans-serif;
-      color: var(--text-main);
-    }
-
-    .score-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .score-item span {
-      color: var(--gold-bright);
-      font-size: 18px;
-      font-weight: 800;
-      text-shadow: 0 0 8px var(--gold-glow);
-    }
-
     @media (max-width: 380px) {
       .card { padding: 16px 14px 18px; }
       .btn { padding: 14px 14px; gap: 10px; }
@@ -576,7 +409,7 @@
 </head>
 <body>
 
-  <!-- Animated Background Canvas -->
+  <!-- Animated Background Canvas (PUBG Mode + Gyro) -->
   <canvas id="bg-canvas"></canvas>
   <div class="grid-overlay"></div>
 
@@ -584,8 +417,8 @@
   <div class="main-wrapper">
     <div class="card" id="tiltCard">
 
-      <!-- Banner Image (Triggers Mini Game) -->
-      <div class="image-banner" id="bannerTrigger">
+      <!-- Banner Image -->
+      <div class="image-banner">
         <img src="https://raw.githubusercontent.com/asdewqzxc103-web/pbg-perhodnik/main/IMG_20261129_223002_959.jpg" alt="BENG METRO SHOP Banner" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop'">
       </div>
 
@@ -622,6 +455,7 @@
       <!-- Buttons -->
       <div class="buttons-section">
 
+        <!-- Main Button: Metro Shop -->
         <a href="https://t.me/metrobengshop" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-sound>
           <div class="btn-icon">
             <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -632,6 +466,7 @@
           </div>
         </a>
 
+        <!-- Reviews -->
         <a href="https://t.me/benghop_reviews" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-reviews" data-sound>
           <div class="btn-icon">
             <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -642,6 +477,7 @@
           </div>
         </a>
 
+        <!-- Backup Link -->
         <a href="https://t.me/metrobehg" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-backup" data-sound>
           <div class="btn-icon">
             <svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
@@ -652,6 +488,7 @@
           </div>
         </a>
 
+        <!-- Instagram Profile -->
         <a href="https://www.instagram.com/yu.shkloda?gwpx=bHVxY2NrbjdvOGZh&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn btn-instagram" data-sound>
           <div class="btn-icon">
             <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
@@ -662,6 +499,7 @@
           </div>
         </a>
 
+        <!-- Manager Direct Link -->
         <a href="https://t.me/BENGpik" target="_blank" rel="noopener noreferrer" class="btn btn-manager" data-sound>
           <div class="btn-icon">
             <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
@@ -677,6 +515,7 @@
 
       </div>
 
+      <!-- Footer -->
       <div class="footer">
         <div class="footer-text">
           © <span style="color: var(--primary-red);">BENG METRO SHOP</span> • Metro Royale • PUBG Mobile
@@ -686,36 +525,12 @@
     </div>
   </div>
 
-  <!-- Mini Game Modal -->
-  <div class="game-modal" id="gameModal">
-    <div class="game-container">
-      <div class="game-header">
-        <div class="game-title">BENG Catch</div>
-        <button class="game-close" id="closeGameBtn">✕</button>
-      </div>
-      
-      <div class="game-canvas-wrapper">
-        <canvas id="gameCanvas"></canvas>
-        <div class="game-overlay" id="gameOverlay">
-          <h2>Готовий?</h2>
-          <p>Допоможи BENG зловити банани!</p>
-          <button class="game-btn" id="startGameBtn">Грати</button>
-        </div>
-      </div>
-
-      <div class="game-score-board">
-        <div class="score-item">РАХУНОК: <span id="scoreDisplay">0</span></div>
-        <div class="score-item">РЕКОРД: <span id="highScoreDisplay">0</span></div>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function() {
       'use strict';
 
       // ==========================================
-      // 1. CANVAS PARTICLE BACKGROUND
+      // 1. CANVAS PARTICLE BACKGROUND (PUBG STYLE)
       // ==========================================
       const canvas = document.getElementById('bg-canvas');
       const ctx = canvas.getContext('2d');
@@ -728,6 +543,7 @@
       let zoneX, zoneY;
       let zoneState = 0;
       
+      // Гіроскоп змінні (паралакс)
       let gyroX = 0;
       let gyroY = 0;
       let targetGyroX = 0;
@@ -788,9 +604,12 @@
 
       function drawPUBGBackground() {
         ctx.clearRect(0, 0, W, H);
+
+        // Плавне затухання гіроскопу (Lerp)
         gyroX += (targetGyroX - gyroX) * 0.05;
         gyroY += (targetGyroY - gyroY) * 0.05;
 
+        // --- Draw Zone (Blue Zone simulation) ---
         if (zoneState === 0) {
           if (zoneRadius <= zoneTargetRadius) {
             zoneState = 1;
@@ -824,6 +643,7 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
+        // --- Draw Tracers ---
         for (let i = tracers.length - 1; i >= 0; i--) {
           const t = tracers[i];
           t.life -= 0.05;
@@ -831,28 +651,41 @@
             tracers.splice(i, 1);
             continue;
           }
+          
           const tx1 = t.x1 + gyroX * 2;
           const ty1 = t.y1 + gyroY * 2;
           const tx2 = t.x2 + gyroX * 2;
           const ty2 = t.y2 + gyroY * 2;
+
           ctx.beginPath();
           ctx.moveTo(tx1, ty1);
           ctx.lineTo(tx2, ty2);
           ctx.strokeStyle = 'rgba(245, 197, 24, ' + t.life + ')';
           ctx.lineWidth = 1.5;
           ctx.stroke();
+          
+          if (t.life > 0.8) {
+            ctx.beginPath();
+            ctx.arc(tx1, ty1, 4 * t.life, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 200, ' + t.life + ')';
+            ctx.fill();
+          }
         }
 
+        // --- Draw Airdrops ---
         for (let i = airdrops.length - 1; i >= 0; i--) {
           const a = airdrops[i];
           a.y += a.speed;
           a.rot += 0.02;
+
           if (a.y > H + 50) {
             airdrops.splice(i, 1);
             continue;
           }
+
           const ax = a.x + gyroX * 1.5;
           const ay = a.y + gyroY * 1.5;
+
           ctx.beginPath();
           ctx.moveTo(ax - 10, ay - 20);
           ctx.lineTo(ax, ay);
@@ -860,6 +693,12 @@
           ctx.lineTo(ax, ay);
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
           ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(ax, ay - 20, 12, Math.PI, 0);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+          ctx.fill();
+
           ctx.save();
           ctx.translate(ax, ay);
           ctx.rotate(Math.sin(a.rot) * 0.1);
@@ -867,18 +706,28 @@
           ctx.fillRect(-8, -8, 16, 16);
           ctx.strokeStyle = 'rgba(245, 197, 24, 0.4)';
           ctx.strokeRect(-8, -8, 16, 16);
+          
+          ctx.beginPath();
+          ctx.moveTo(-4, 0); ctx.lineTo(4, 0);
+          ctx.moveTo(0, -4); ctx.lineTo(0, 4);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.stroke();
           ctx.restore();
         }
 
+        // --- Draw Particles ---
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
+
           if (p.x < 0) p.x = W;
           if (p.x > W) p.x = 0;
           if (p.y < 0) p.y = H;
           if (p.y > H) p.y = 0;
+
           const px = p.x + gyroX * 3;
           const py = p.y + gyroY * 3;
+
           ctx.beginPath();
           ctx.arc(px, py, p.size, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
@@ -898,16 +747,19 @@
       });
 
       // ==========================================
-      // 2. GYRO & TILT
+      // 2. ГІРОСКОП (Паралакс ефект)
       // ==========================================
       if (window.DeviceOrientationEvent) {
         window.addEventListener('deviceorientation', function(e) {
           if (e.gamma === null || e.beta === null) return;
+          
           const maxTilt = 30;
           const clampedGamma = Math.max(-maxTilt, Math.min(maxTilt, e.gamma));
           const clampedBeta = Math.max(-maxTilt, Math.min(maxTilt, e.beta - 45));
+          
           targetGyroX = clampedGamma * 1.5;
           targetGyroY = clampedBeta * 1.5;
+          
           const card = document.getElementById('tiltCard');
           if (card) {
             const rotY = (clampedGamma / maxTilt) * 5;
@@ -917,6 +769,9 @@
         }, true);
       }
 
+      // ==========================================
+      // 3. 3D TILT EFFECT (Мишка для ПК)
+      // ==========================================
       const card = document.getElementById('tiltCard');
       const maxTilt = 6;
       let isTouchDevice = 'ontouchstart' in window;
@@ -926,11 +781,15 @@
           const rect = card.getBoundingClientRect();
           const centerX = rect.left + rect.width / 2;
           const centerY = rect.top + rect.height / 2;
+          
           let rotY = ((e.clientX - centerX) / rect.width) * maxTilt * 2;
           let rotX = -((e.clientY - centerY) / rect.height) * maxTilt * 2;
+          
           rotX = Math.max(-maxTilt, Math.min(maxTilt, rotX));
           rotY = Math.max(-maxTilt, Math.min(maxTilt, rotY));
+          
           card.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+          
           targetGyroX = (e.clientX - centerX) / 20;
           targetGyroY = (e.clientY - centerY) / 20;
         });
@@ -943,48 +802,30 @@
       }
 
       // ==========================================
-      // 3. WEB AUDIO & HAPTICS
+      // 4. WEB AUDIO CLICK & HAPTICS
       // ==========================================
       let audioCtx = null;
 
-      function initAudio() {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      }
-
       function playClickSound() {
         try {
-          initAudio();
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
+          
           osc.type = 'square';
           osc.frequency.setValueAtTime(800, now);
           osc.frequency.exponentialRampToValueAtTime(300, now + 0.05);
+          
           gain.gain.setValueAtTime(0.05, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
           osc.stop(now + 0.06);
-        } catch (e) {}
-      }
-
-      function playCatchSound() {
-        try {
-          initAudio();
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(400, now);
-          osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
-          gain.gain.setValueAtTime(0.1, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.15);
         } catch (e) {}
       }
 
@@ -997,402 +838,6 @@
           playClickSound();
           vibrate();
         });
-      });
-
-      // ==========================================
-      // 4. MINI GAME (BENG Catch)
-      // ==========================================
-      const gameModal = document.getElementById('gameModal');
-      const bannerTrigger = document.getElementById('bannerTrigger');
-      const closeGameBtn = document.getElementById('closeGameBtn');
-      const startGameBtn = document.getElementById('startGameBtn');
-      const gameOverlay = document.getElementById('gameOverlay');
-      const scoreDisplay = document.getElementById('scoreDisplay');
-      const highScoreDisplay = document.getElementById('highScoreDisplay');
-      
-      const gameCanvas = document.getElementById('gameCanvas');
-      const gCtx = gameCanvas.getContext('2d');
-      
-      let gameAnimationId;
-      let gameRunning = false;
-      let score = 0;
-      let highScore = localStorage.getItem('bengHighScore') || 0;
-      highScoreDisplay.textContent = highScore;
-
-      // Game variables
-      let beng = { x: 0, y: 0, w: 60, h: 70, speed: 0, bobPhase: 0 };
-      let bananas = [];
-      let particlesArray = [];
-      let spawnTimer = 0;
-      let gameSpeed = 2.5;
-      
-      function resizeGameCanvas() {
-        const wrapper = gameCanvas.parentElement;
-        gameCanvas.width = wrapper.clientWidth;
-        gameCanvas.height = wrapper.clientHeight;
-        if (beng.x === 0) {
-          beng.x = gameCanvas.width / 2 - beng.w / 2;
-          beng.y = gameCanvas.height - beng.h - 10;
-        }
-      }
-
-      window.addEventListener('resize', resizeGameCanvas);
-
-      function handleGameInput(e) {
-        if (!gameRunning) return;
-        e.preventDefault();
-        
-        let clientX;
-        if (e.touches) {
-          clientX = e.touches[0].clientX;
-        } else {
-          clientX = e.clientX;
-        }
-        
-        const rect = gameCanvas.getBoundingClientRect();
-        const scaleX = gameCanvas.width / rect.width;
-        const x = (clientX - rect.left) * scaleX;
-        
-        let targetX = x - beng.w / 2;
-        targetX = Math.max(0, Math.min(gameCanvas.width - beng.w, targetX));
-        
-        beng.x += (targetX - beng.x) * 0.25;
-      }
-
-      gameCanvas.addEventListener('mousemove', handleGameInput);
-      gameCanvas.addEventListener('touchmove', handleGameInput, { passive: false });
-      gameCanvas.addEventListener('touchstart', handleGameInput, { passive: false });
-
-      function spawnBanana() {
-        bananas.push({
-          x: Math.random() * (gameCanvas.width - 30) + 15,
-          y: -20,
-          r: 12,
-          speed: gameSpeed + Math.random() * 2,
-          rot: Math.random() * Math.PI,
-          rotSpeed: (Math.random() - 0.5) * 0.15,
-          scale: 1
-        });
-      }
-
-      function createParticles(x, y, color) {
-        for (let i = 0; i < 8; i++) {
-          particlesArray.push({
-            x: x,
-            y: y,
-            vx: (Math.random() - 0.5) * 8,
-            vy: (Math.random() - 0.5) * 8 - 2,
-            life: 1,
-            color: color,
-            size: Math.random() * 3 + 1
-          });
-        }
-      }
-
-      // === DRAWING BENG CHARACTER ===
-      function drawBeng(x, y, w, h) {
-        gCtx.save();
-        gCtx.translate(x + w/2, y + h/2);
-        
-        beng.bobPhase += 0.1;
-        const bob = Math.sin(beng.bobPhase) * 3;
-        gCtx.translate(0, bob);
-
-        // Shadow
-        gCtx.fillStyle = 'rgba(0, 0, 0, 0.5)';
-        gCtx.beginPath();
-        gCtx.ellipse(0, h/2 - 5, w*0.4, 10, 0, 0, Math.PI*2);
-        gCtx.fill();
-
-        // Backpack
-        gCtx.fillStyle = '#2a2a2a';
-        gCtx.beginPath();
-        gCtx.roundRect(-w*0.4, -h*0.1, w*0.8, h*0.4, 8);
-        gCtx.fill();
-        gCtx.strokeStyle = '#444';
-        gCtx.lineWidth = 2;
-        gCtx.stroke();
-        
-        gCtx.fillStyle = '#111';
-        gCtx.fillRect(-w*0.25, -h*0.2, w*0.1, h*0.2);
-        gCtx.fillRect(w*0.15, -h*0.2, w*0.1, h*0.2);
-
-        // Body
-        gCtx.fillStyle = '#b71c1c';
-        gCtx.beginPath();
-        gCtx.roundRect(-w*0.35, -h*0.2, w*0.7, h*0.6, 12);
-        gCtx.fill();
-        gCtx.strokeStyle = '#7f0000';
-        gCtx.stroke();
-        
-        gCtx.fillStyle = '#d32f2f';
-        gCtx.beginPath();
-        gCtx.roundRect(-w*0.3, -h*0.15, w*0.6, h*0.3, 8);
-        gCtx.fill();
-
-        // Head
-        gCtx.fillStyle = '#1a1a1a';
-        gCtx.beginPath();
-        gCtx.arc(0, -h*0.25, w*0.35, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.strokeStyle = '#333';
-        gCtx.lineWidth = 3;
-        gCtx.stroke();
-
-        // Mask
-        gCtx.fillStyle = '#f5c518';
-        gCtx.beginPath();
-        gCtx.roundRect(-w*0.25, -h*0.35, w*0.5, h*0.15, 5);
-        gCtx.fill();
-        
-        gCtx.fillStyle = '#ff5252';
-        gCtx.beginPath();
-        gCtx.moveTo(-w*0.2, -h*0.35);
-        gCtx.lineTo(-w*0.1, -h*0.2);
-        gCtx.lineTo(-w*0.15, -h*0.2);
-        gCtx.fill();
-        
-        gCtx.beginPath();
-        gCtx.moveTo(w*0.2, -h*0.35);
-        gCtx.lineTo(w*0.1, -h*0.2);
-        gCtx.lineTo(w*0.15, -h*0.2);
-        gCtx.fill();
-
-        // Eyes
-        gCtx.shadowBlur = 10;
-        gCtx.shadowColor = '#ff0000';
-        gCtx.fillStyle = '#ff0000';
-        gCtx.beginPath();
-        gCtx.ellipse(-w*0.12, -h*0.25, 4, 2, 0, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.beginPath();
-        gCtx.ellipse(w*0.12, -h*0.25, 4, 2, 0, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.shadowBlur = 0;
-
-        // Arms
-        gCtx.fillStyle = '#b71c1c';
-        gCtx.beginPath();
-        gCtx.roundRect(-w*0.45, -h*0.1, w*0.15, h*0.3, 5);
-        gCtx.fill();
-        gCtx.beginPath();
-        gCtx.roundRect(w*0.3, -h*0.1, w*0.15, h*0.3, 5);
-        gCtx.fill();
-
-        // Gloves
-        gCtx.fillStyle = '#111';
-        gCtx.beginPath();
-        gCtx.arc(-w*0.375, -h*0.1, w*0.12, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.beginPath();
-        gCtx.arc(w*0.375, -h*0.1, w*0.12, 0, Math.PI*2);
-        gCtx.fill();
-
-        gCtx.fillStyle = '#f5c518';
-        gCtx.beginPath();
-        gCtx.arc(-w*0.375, -h*0.15, 2, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.beginPath();
-        gCtx.arc(w*0.375, -h*0.15, 2, 0, Math.PI*2);
-        gCtx.fill();
-
-        gCtx.restore();
-      }
-
-      function drawBanana(b) {
-        gCtx.save();
-        gCtx.translate(b.x, b.y);
-        gCtx.rotate(b.rot);
-        
-        gCtx.shadowBlur = 15;
-        gCtx.shadowColor = 'rgba(255, 215, 0, 0.6)';
-        
-        gCtx.fillStyle = '#FFD700';
-        gCtx.strokeStyle = '#DAA520';
-        gCtx.lineWidth = 2;
-        
-        gCtx.beginPath();
-        gCtx.moveTo(-10, -5);
-        gCtx.quadraticCurveTo(0, -15, 10, -5);
-        gCtx.quadraticCurveTo(15, 5, 0, 10);
-        gCtx.quadraticCurveTo(-15, 5, -10, -5);
-        gCtx.fill();
-        gCtx.stroke();
-        
-        gCtx.shadowBlur = 0;
-        gCtx.fillStyle = '#654321';
-        gCtx.beginPath();
-        gCtx.arc(-10, -5, 2, 0, Math.PI*2);
-        gCtx.fill();
-        gCtx.beginPath();
-        gCtx.arc(10, -5, 2, 0, Math.PI*2);
-        gCtx.fill();
-        
-        gCtx.restore();
-      }
-
-      // Fallback for roundRect
-      if (!CanvasRenderingContext2D.prototype.roundRect) {
-        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
-          if (w < 2 * r) r = w / 2;
-          if (h < 2 * r) r = h / 2;
-          this.beginPath();
-          this.moveTo(x + r, y);
-          this.arcTo(x + w, y, x + w, y + h, r);
-          this.arcTo(x + w, y + h, x, y + h, r);
-          this.arcTo(x, y + h, x, y, r);
-          this.arcTo(x, y, x + w, y, r);
-          this.closePath();
-          return this;
-        };
-      }
-
-      function gameLoop() {
-        if (!gameRunning) return;
-        
-        gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-        
-        // Background
-        gCtx.fillStyle = '#0a0505';
-        gCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
-        
-        const time = Date.now() * 0.001;
-        gCtx.strokeStyle = 'rgba(211, 47, 47, 0.08)';
-        gCtx.lineWidth = 1;
-        for(let i=0; i<gameCanvas.width; i+=30) {
-          gCtx.beginPath(); 
-          gCtx.moveTo(i, 0); 
-          gCtx.lineTo(i + Math.sin(time + i)*10, gameCanvas.height); 
-          gCtx.stroke();
-        }
-        for(let i=0; i<gameCanvas.height; i+=30) {
-          gCtx.beginPath(); 
-          gCtx.moveTo(0, i); 
-          gCtx.lineTo(gameCanvas.width, i + Math.cos(time + i)*10); 
-          gCtx.stroke();
-        }
-
-        beng.y = gameCanvas.height - beng.h - 10;
-        
-        spawnTimer--;
-        if (spawnTimer <= 0) {
-          spawnBanana();
-          if (score > 10) gameSpeed = 3;
-          if (score > 25) gameSpeed = 4;
-          if (score > 40) gameSpeed = 5;
-          spawnTimer = Math.max(15, 60 - score * 1.5); 
-        }
-
-        for (let i = bananas.length - 1; i >= 0; i--) {
-          let b = bananas[i];
-          b.y += b.speed;
-          b.rot += b.rotSpeed;
-          
-          drawBanana(b);
-          
-          let catchY = beng.y - 10;
-          let catchX = beng.x + beng.w/2;
-          let dist = Math.hypot(b.x - catchX, b.y - catchY);
-          
-          if (dist < (b.r + beng.w*0.3)) {
-            bananas.splice(i, 1);
-            score++;
-            scoreDisplay.textContent = score;
-            createParticles(b.x, b.y, '#f5c518');
-            playCatchSound();
-            vibrate();
-            continue;
-          }
-          
-          if (b.y > gameCanvas.height + 20) {
-            bananas.splice(i, 1);
-          }
-        }
-
-        for (let i = particlesArray.length - 1; i >= 0; i--) {
-          let p = particlesArray[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.2;
-          p.life -= 0.03;
-          
-          if (p.life <= 0) {
-            particlesArray.splice(i, 1);
-            continue;
-          }
-          
-          gCtx.globalAlpha = p.life;
-          gCtx.fillStyle = p.color;
-          gCtx.beginPath();
-          gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          gCtx.fill();
-          gCtx.globalAlpha = 1.0;
-        }
-
-        drawBeng(beng.x, beng.y, beng.w, beng.h);
-        
-        gCtx.fillStyle = 'rgba(245, 197, 24, 0.8)';
-        gCtx.font = 'bold 20px Orbitron, sans-serif';
-        gCtx.textAlign = 'left';
-        gCtx.fillText('СЧЕТ: ' + score, 15, 30);
-
-        gameAnimationId = requestAnimationFrame(gameLoop);
-      }
-
-      function startGame() {
-        resizeGameCanvas();
-        score = 0;
-        scoreDisplay.textContent = score;
-        gameSpeed = 2.5;
-        bananas = [];
-        particlesArray = [];
-        spawnTimer = 30;
-        gameRunning = true;
-        beng.x = gameCanvas.width / 2 - beng.w / 2;
-        gameOverlay.classList.add('hidden');
-        playClickSound();
-        gameLoop();
-      }
-
-      function stopGame() {
-        gameRunning = false;
-        cancelAnimationFrame(gameAnimationId);
-        if (score > highScore) {
-          highScore = score;
-          localStorage.setItem('bengHighScore', highScore);
-          highScoreDisplay.textContent = highScore;
-        }
-        gameOverlay.classList.remove('hidden');
-      }
-
-      // Modal Events
-      bannerTrigger.addEventListener('click', () => {
-        playClickSound();
-        gameModal.classList.add('active');
-        resizeGameCanvas();
-        scoreDisplay.textContent = '0';
-        gameOverlay.classList.remove('hidden');
-        gameRunning = false;
-        
-        gCtx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-        gCtx.fillStyle = '#0a0505';
-        gCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
-        drawBeng(gameCanvas.width / 2 - beng.w / 2, gameCanvas.height - beng.h - 10, beng.w, beng.h);
-      });
-
-      closeGameBtn.addEventListener('click', () => {
-        playClickSound();
-        stopGame();
-        gameModal.classList.remove('active');
-      });
-
-      startGameBtn.addEventListener('click', startGame);
-
-      gameModal.addEventListener('click', (e) => {
-        if (e.target === gameModal) {
-          stopGame();
-          gameModal.classList.remove('active');
-        }
       });
 
     })();
